@@ -9,7 +9,7 @@
         "format": "prettier --write \"**/*.{js,mjs,ts,mts,d.ts,html}\" --cache",
         "test": "ng test"
     },
-    "private": true,
+    "license": "MIT",
     "dependencies": {
         "@angular/common": "^21",
         "@angular/compiler": "^21",
