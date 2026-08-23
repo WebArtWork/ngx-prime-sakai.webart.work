@@ -1,16 +1,35 @@
-# Sakai19
+# ngx-prime Sakai
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.
+Web Art Work's fork of the PrimeTek [Sakai](https://github.com/primefaces/sakai-ng)
+Angular admin template, migrated from PrimeNG to
+[`@wawjs/ngx-prime`](https://www.npmjs.com/package/@wawjs/ngx-prime) and running
+on Angular 22.
+
+See [NOTICE.md](NOTICE.md) for upstream attribution and [LICENSE.md](LICENSE.md)
+for licensing terms.
+
+## Requirements
+
+- Node.js 20+ (see `engines` of the `@wawjs/css-prime-*` packages for the
+  toolchain's own requirements)
+- npm 10+
+
+## Install
+
+```bash
+npm install
+```
 
 ## Development server
 
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Once the server is running, open your browser and navigate to `http://localhost:4200/`.
+The application will automatically reload whenever you modify any of the source files.
 
 ## Code scaffolding
 
@@ -28,32 +47,27 @@ ng generate --help
 
 ## Building
 
-To build the project run:
+To build the project for production, run:
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+This compiles the project and stores the build artifacts in the `dist/` directory.
 
 ## Running unit tests
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
+## Deployment
 
-For end-to-end (e2e) testing, run:
+This repository deploys to GitHub Pages via `.github/workflows/deploy.yml` on
+every push to `master` — see that workflow for the build/publish steps, and
+[`public/CNAME`](public/CNAME) for the custom domain configuration.
 
-```bash
-ng e2e
-```
+## License
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT, retaining the original PrimeTek copyright notice — see
+[LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md).

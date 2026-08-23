@@ -1,6 +1,16 @@
 {
-  "name": "sakai-ng",
-  "version": "21.0.0",
+  "name": "ngx-prime-sakai",
+  "version": "22.0.0",
+  "description": "Web Art Work's ngx-prime-powered fork of the PrimeTek Sakai Angular admin template.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WebArtWork/ngx-prime-sakai.webart.work.git"
+  },
+  "homepage": "https://github.com/WebArtWork/ngx-prime-sakai.webart.work",
+  "bugs": {
+    "url": "https://github.com/WebArtWork/ngx-prime-sakai.webart.work/issues"
+  },
+  "author": "Web Art Work",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

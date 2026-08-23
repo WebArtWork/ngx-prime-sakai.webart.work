@@ -1,6 +1,12 @@
 The MIT License (MIT)
 
 Copyright (c) 2018-2026 PrimeTek
+Copyright (c) 2026 Web Art Work
+
+This project is a fork of the PrimeTek "Sakai" Angular admin template,
+migrated to Web Art Work's `@wawjs/ngx-prime` component library. The
+original PrimeTek copyright notice above is retained per the terms of
+the MIT license; see NOTICE.md for full upstream attribution.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
