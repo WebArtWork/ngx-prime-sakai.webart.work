@@ -169,3 +169,74 @@ theme/token engine that `tailwindcss-primeui` was written against — but
 classes to exist. Removing it would break the extensive `surface-*` /
 `text-*`/`bg-*`-primary utility classes used throughout the demo pages and
 layout. Both dependencies are kept.
+
+## NG0951 "Child query result is required but no value is available" (upstream bug in @wawjs/ngx-prime@22.0.0, widespread)
+
+**Status:** Not fixable from this repo. Needs an upstream fix/release in
+`@wawjs/ngx-prime`. Much larger blast radius than initially scoped.
+
+**Symptom:** Browsing normally (DataView, PickList, Stepper pages, and
+likely more) throws repeated console errors:
+
+```
+RuntimeError: NG0951: Child query result is required but no value is available.
+```
+
+**Root cause (confirmed in ngx-prime source):** optional template-projection
+slots are declared with `contentChild.required(...)` (a *required* signal
+query, which throws NG0951 the instant the slot isn't populated) while the
+component's own template treats the same signal as optional, e.g.:
+
+- `dataview/dataview.ts:359` — `emptymessageTemplate = contentChild.required<TemplateRef<void>>('emptymessage')`,
+  immediately checked as `@if (!emptymessageTemplate())` at `dataview.ts:104`
+  — contradictory: a `.required()` query can never safely be tested with `!`.
+- `picklist/picklist.ts:1067-1117` — `moveUpIconTemplate`, `moveTopIconTemplate`,
+  `moveDownIconTemplate`, `moveBottomIconTemplate`, `moveToTargetIconTemplate`,
+  `moveAllToTargetIconTemplate`, `moveToSourceIconTemplate`,
+  `moveAllToSourceIconTemplate` — all `contentChild.required`, all optional
+  customization icons in practice (checked with `!moveToTargetIconTemplate()`
+  at `picklist.ts:237`).
+- `stepper/stepper.ts:290` and `:396` — `content`/`contentTemplate`, same
+  pattern.
+
+A repo-wide `grep -rl "contentChild\.required\|viewChild\.required"
+packages/ngx-prime/src` found **30 files** using this pattern — this needs a
+systematic audit upstream, not a one-off fix. The correct fix for each
+genuinely-optional slot is to use the plain `contentChild<T>(...)` /
+`viewChild<T>(...)` (returns `undefined` when absent) instead of
+`.required(...)`; `.required` should be reserved for slots the component
+cannot function without (e.g. a mandatory structural child), which does not
+appear to describe any of the cases found so far (all of them are guarded
+by `@if (!template())` elsewhere in the same file, proving the author's own
+intent was "optional").
+
+**Why not fixed here:** entirely inside the published `@wawjs/ngx-prime`
+package, not this app's code.
+
+**Next steps:** File/track against the `ngx-prime` repo; audit all 30 files
+matching `contentChild.required`/`viewChild.required`, downgrade the ones
+that are genuinely optional (guarded by `!template()` checks) to plain
+`contentChild`/`viewChild`, release a patched `@wawjs/ngx-prime`.
+
+## NG0318 invalid style binding (`boolean false`) on Toast — likely same class of bug, needs its own trace
+
+**Status:** Confirmed symptom, root cause not yet pinned to a specific
+source line (not fixable from this repo either way).
+
+**Symptom:**
+
+```
+NG0318: `[style.bottom]` was bound to an invalid value. Expected a string, number, SafeValue, null, or undefined, but received `boolean` (`false`).
+NG0318: `[style.display]` was bound to an invalid value. ... received `boolean` (`false`).
+```
+
+Thrown repeatedly from `wawjs-ngx-prime-toast.mjs`'s `hostBindings`
+(compiled output — no literal `[style.bottom]`/`[style.display]` binding
+found in `toast/toast.ts` source, so this is likely generated from a
+computed host-style object where a boolean condition is used directly as
+the style value instead of being converted to `undefined`/a real value when
+falsy). Needs a source-level trace in `ngx-prime/packages/ngx-prime/src/toast`
+(likely wherever the host `[style]` object is assembled) before it can be
+attributed to an exact line, but the symptom pattern (a boolean leaking
+into a style binding) suggests it's adjacent to, if not the same family of
+mistake as, the NG0951 issue above — worth investigating together.
