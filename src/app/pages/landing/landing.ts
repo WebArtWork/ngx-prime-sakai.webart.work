@@ -1,9 +1,9 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { RippleModule } from 'primeng/ripple';
-import { StyleClassModule } from 'primeng/styleclass';
-import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
+import { RippleModule } from '@wawjs/ngx-prime/ripple';
+import { StyleClassModule } from '@wawjs/ngx-prime/styleclass';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { DividerModule } from '@wawjs/ngx-prime/divider';
 import { TopbarWidget } from './components/topbarwidget.component';
 import { HeroWidget } from './components/herowidget';
 import { FeaturesWidget } from './components/featureswidget';

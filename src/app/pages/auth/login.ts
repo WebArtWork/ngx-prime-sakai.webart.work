@@ -1,11 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
-import { InputTextModule } from 'primeng/inputtext';
-import { PasswordModule } from 'primeng/password';
-import { RippleModule } from 'primeng/ripple';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { CheckboxModule } from '@wawjs/ngx-prime/checkbox';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { PasswordModule } from '@wawjs/ngx-prime/password';
+import { RippleModule } from '@wawjs/ngx-prime/ripple';
 import { AppFloatingConfigurator } from '../../layout/component/app.floatingconfigurator';
 
 @Component({

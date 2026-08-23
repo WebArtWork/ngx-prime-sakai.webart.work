@@ -1,21 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AccordionModule } from 'primeng/accordion';
-import { MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { FieldsetModule } from 'primeng/fieldset';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { MenuModule } from 'primeng/menu';
-import { PanelModule } from 'primeng/panel';
-import { RippleModule } from 'primeng/ripple';
-import { SplitButtonModule } from 'primeng/splitbutton';
-import { SplitterModule } from 'primeng/splitter';
-import { TabsModule } from 'primeng/tabs';
-import { ToolbarModule } from 'primeng/toolbar';
+import { AccordionModule } from '@wawjs/ngx-prime/accordion';
+import { MenuItem } from '@wawjs/ngx-prime/api';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { DividerModule } from '@wawjs/ngx-prime/divider';
+import { FieldsetModule } from '@wawjs/ngx-prime/fieldset';
+import { IconFieldModule } from '@wawjs/ngx-prime/iconfield';
+import { InputIconModule } from '@wawjs/ngx-prime/inputicon';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { MenuModule } from '@wawjs/ngx-prime/menu';
+import { PanelModule } from '@wawjs/ngx-prime/panel';
+import { RippleModule } from '@wawjs/ngx-prime/ripple';
+import { SplitButtonModule } from '@wawjs/ngx-prime/splitbutton';
+import { SplitterModule } from '@wawjs/ngx-prime/splitter';
+import { TabsModule } from '@wawjs/ngx-prime/tabs';
+import { ToolbarModule } from '@wawjs/ngx-prime/toolbar';
 
 @Component({
     selector: 'app-panels-demo',

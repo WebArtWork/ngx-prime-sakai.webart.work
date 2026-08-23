@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { StyleClassModule } from 'primeng/styleclass';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { StyleClassModule } from '@wawjs/ngx-prime/styleclass';
 import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '@/app/layout/service/layout.service';
 import { CommonModule } from '@angular/common';

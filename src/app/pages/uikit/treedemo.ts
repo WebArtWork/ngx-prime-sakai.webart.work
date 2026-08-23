@@ -1,8 +1,8 @@
 import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeModule } from 'primeng/tree';
+import { TreeNode } from '@wawjs/ngx-prime/api';
+import { TreeModule } from '@wawjs/ngx-prime/tree';
 import { FormsModule } from '@angular/forms';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeTableModule } from '@wawjs/ngx-prime/treetable';
 import { CommonModule } from '@angular/common';
 import { NodeService } from '@/app/pages/service/node.service';
 

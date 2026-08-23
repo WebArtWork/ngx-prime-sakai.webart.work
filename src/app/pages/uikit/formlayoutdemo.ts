@@ -1,10 +1,10 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { FluidModule } from 'primeng/fluid';
-import { InputTextModule } from 'primeng/inputtext';
-import { ButtonModule } from 'primeng/button';
-import { SelectModule } from 'primeng/select';
+import { FluidModule } from '@wawjs/ngx-prime/fluid';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { SelectModule } from '@wawjs/ngx-prime/select';
 import { FormsModule } from '@angular/forms';
-import { TextareaModule } from 'primeng/textarea';
+import { TextareaModule } from '@wawjs/ngx-prime/textarea';
 
 @Component({
     selector: 'app-formlayout-demo',

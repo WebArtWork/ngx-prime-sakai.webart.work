@@ -1,5 +1,5 @@
 import { afterNextRender, Component, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from '@wawjs/ngx-prime/chart';
 import { LayoutService } from '@/app/layout/service/layout.service';
 
 @Component({

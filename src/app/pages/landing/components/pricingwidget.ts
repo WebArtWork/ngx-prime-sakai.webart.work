@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { RippleModule } from 'primeng/ripple';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { DividerModule } from '@wawjs/ngx-prime/divider';
+import { RippleModule } from '@wawjs/ngx-prime/ripple';
 
 @Component({
     selector: 'pricing-widget',

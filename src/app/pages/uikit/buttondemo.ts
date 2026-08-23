@@ -1,8 +1,8 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { ButtonGroupModule } from 'primeng/buttongroup';
-import { SplitButtonModule } from 'primeng/splitbutton';
+import { MenuItem } from '@wawjs/ngx-prime/api';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonGroupModule } from '@wawjs/ngx-prime/buttongroup';
+import { SplitButtonModule } from '@wawjs/ngx-prime/splitbutton';
 
 @Component({
     selector: 'app-button-demo',

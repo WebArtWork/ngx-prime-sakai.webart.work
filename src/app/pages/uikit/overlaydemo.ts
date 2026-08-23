@@ -1,15 +1,15 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { ToastModule } from 'primeng/toast';
-import { DrawerModule } from 'primeng/drawer';
-import { Popover, PopoverModule } from 'primeng/popover';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
-import { InputTextModule } from 'primeng/inputtext';
+import { ConfirmationService, MessageService } from '@wawjs/ngx-prime/api';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { DialogModule } from '@wawjs/ngx-prime/dialog';
+import { ToastModule } from '@wawjs/ngx-prime/toast';
+import { DrawerModule } from '@wawjs/ngx-prime/drawer';
+import { Popover, PopoverModule } from '@wawjs/ngx-prime/popover';
+import { ConfirmPopupModule } from '@wawjs/ngx-prime/confirmpopup';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
 import { FormsModule } from '@angular/forms';
-import { TooltipModule } from 'primeng/tooltip';
-import { TableModule } from 'primeng/table';
+import { TooltipModule } from '@wawjs/ngx-prime/tooltip';
+import { TableModule } from '@wawjs/ngx-prime/table';
 import { Product, ProductService } from '@/app/pages/service/product.service';
 
 @Component({

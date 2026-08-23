@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { RippleModule } from 'primeng/ripple';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { RippleModule } from '@wawjs/ngx-prime/ripple';
 
 @Component({
     selector: 'hero-widget',

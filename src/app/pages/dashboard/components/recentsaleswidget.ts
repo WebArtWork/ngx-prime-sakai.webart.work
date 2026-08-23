@@ -1,7 +1,7 @@
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { RippleModule } from 'primeng/ripple';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
+import { RippleModule } from '@wawjs/ngx-prime/ripple';
+import { TableModule } from '@wawjs/ngx-prime/table';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
 import { CommonModule } from '@angular/common';
 import { Product, ProductService } from '@/app/pages/service/product.service';
 

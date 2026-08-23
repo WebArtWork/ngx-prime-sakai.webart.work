@@ -1,6 +1,6 @@
 import { Component, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { ChartModule } from 'primeng/chart';
-import { FluidModule } from 'primeng/fluid';
+import { ChartModule } from '@wawjs/ngx-prime/chart';
+import { FluidModule } from '@wawjs/ngx-prime/fluid';
 import { LayoutService } from '@/app/layout/service/layout.service';
 
 @Component({

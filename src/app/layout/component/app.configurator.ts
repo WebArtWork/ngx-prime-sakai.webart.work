@@ -2,12 +2,12 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, computed, inject, PLATFORM_ID, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { $t, updatePreset, updateSurfacePalette } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
-import Lara from '@primeuix/themes/lara';
-import Nora from '@primeuix/themes/nora';
-import { PrimeNG } from 'primeng/config';
-import { SelectButtonModule } from 'primeng/selectbutton';
+import { $t, updatePreset, updateSurfacePalette } from '@wawjs/css-prime-styled';
+import Aura from '@wawjs/css-prime-themes/aura';
+import Lara from '@wawjs/css-prime-themes/lara';
+import Nora from '@wawjs/css-prime-themes/nora';
+import { NgxPrime } from '@wawjs/ngx-prime/config';
+import { SelectButtonModule } from '@wawjs/ngx-prime/selectbutton';
 import { LayoutService } from '@/app/layout/service/layout.service';
 
 const presets = {
@@ -98,13 +98,13 @@ declare type SurfacesType = {
 export class AppConfigurator {
     router = inject(Router);
 
-    config: PrimeNG = inject(PrimeNG);
+    config: NgxPrime = inject(NgxPrime);
 
     layoutService: LayoutService = inject(LayoutService);
 
     platformId = inject(PLATFORM_ID);
 
-    primeng = inject(PrimeNG);
+    primeng = inject(NgxPrime);
 
     presets = Object.keys(presets);
 

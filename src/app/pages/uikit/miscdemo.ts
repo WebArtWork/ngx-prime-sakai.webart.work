@@ -1,16 +1,16 @@
 import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { AvatarModule } from 'primeng/avatar';
-import { AvatarGroupModule } from 'primeng/avatargroup';
-import { BadgeModule } from 'primeng/badge';
-import { ButtonModule } from 'primeng/button';
-import { ChipModule } from 'primeng/chip';
-import { OverlayBadgeModule } from 'primeng/overlaybadge';
-import { ProgressBarModule } from 'primeng/progressbar';
-import { ScrollPanelModule } from 'primeng/scrollpanel';
-import { ScrollTopModule } from 'primeng/scrolltop';
-import { SkeletonModule } from 'primeng/skeleton';
-import { TagModule } from 'primeng/tag';
+import { AvatarModule } from '@wawjs/ngx-prime/avatar';
+import { AvatarGroupModule } from '@wawjs/ngx-prime/avatargroup';
+import { BadgeModule } from '@wawjs/ngx-prime/badge';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ChipModule } from '@wawjs/ngx-prime/chip';
+import { OverlayBadgeModule } from '@wawjs/ngx-prime/overlaybadge';
+import { ProgressBarModule } from '@wawjs/ngx-prime/progressbar';
+import { ScrollPanelModule } from '@wawjs/ngx-prime/scrollpanel';
+import { ScrollTopModule } from '@wawjs/ngx-prime/scrolltop';
+import { SkeletonModule } from '@wawjs/ngx-prime/skeleton';
+import { TagModule } from '@wawjs/ngx-prime/tag';
 
 @Component({
     selector: 'app-misc-demo',

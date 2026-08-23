@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { StyleClassModule } from 'primeng/styleclass';
+import { StyleClassModule } from '@wawjs/ngx-prime/styleclass';
 import { Router, RouterModule } from '@angular/router';
-import { RippleModule } from 'primeng/ripple';
-import { ButtonModule } from 'primeng/button';
+import { RippleModule } from '@wawjs/ngx-prime/ripple';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
 import { AppFloatingConfigurator } from '@/app/layout/component/app.floatingconfigurator';
 
 @Component({

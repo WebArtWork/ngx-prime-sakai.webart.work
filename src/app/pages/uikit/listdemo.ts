@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { DataViewModule } from 'primeng/dataview';
-import { OrderListModule } from 'primeng/orderlist';
-import { PickListModule } from 'primeng/picklist';
-import { SelectButtonModule } from 'primeng/selectbutton';
-import { TagModule } from 'primeng/tag';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { DataViewModule } from '@wawjs/ngx-prime/dataview';
+import { OrderListModule } from '@wawjs/ngx-prime/orderlist';
+import { PickListModule } from '@wawjs/ngx-prime/picklist';
+import { SelectButtonModule } from '@wawjs/ngx-prime/selectbutton';
+import { TagModule } from '@wawjs/ngx-prime/tag';
 import { Product, ProductService } from '@/app/pages/service/product.service';
 
 @Component({

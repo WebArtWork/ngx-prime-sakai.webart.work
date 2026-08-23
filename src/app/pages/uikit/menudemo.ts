@@ -1,18 +1,18 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { BreadcrumbModule } from 'primeng/breadcrumb';
-import { TieredMenuModule } from 'primeng/tieredmenu';
-import { ContextMenuModule } from 'primeng/contextmenu';
+import { BreadcrumbModule } from '@wawjs/ngx-prime/breadcrumb';
+import { TieredMenuModule } from '@wawjs/ngx-prime/tieredmenu';
+import { ContextMenuModule } from '@wawjs/ngx-prime/contextmenu';
 import { CommonModule } from '@angular/common';
-import { MenuModule } from 'primeng/menu';
-import { ButtonModule } from 'primeng/button';
-import { MegaMenuModule } from 'primeng/megamenu';
-import { PanelMenuModule } from 'primeng/panelmenu';
-import { TabsModule } from 'primeng/tabs';
-import { MenubarModule } from 'primeng/menubar';
-import { InputTextModule } from 'primeng/inputtext';
-import { StepperModule } from 'primeng/stepper';
-import { IconField, IconFieldModule } from 'primeng/iconfield';
-import { InputIcon, InputIconModule } from 'primeng/inputicon';
+import { MenuModule } from '@wawjs/ngx-prime/menu';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { MegaMenuModule } from '@wawjs/ngx-prime/megamenu';
+import { PanelMenuModule } from '@wawjs/ngx-prime/panelmenu';
+import { TabsModule } from '@wawjs/ngx-prime/tabs';
+import { MenubarModule } from '@wawjs/ngx-prime/menubar';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { StepperModule } from '@wawjs/ngx-prime/stepper';
+import { IconField, IconFieldModule } from '@wawjs/ngx-prime/iconfield';
+import { InputIcon, InputIconModule } from '@wawjs/ngx-prime/inputicon';
 
 @Component({
     selector: 'app-menu-demo',

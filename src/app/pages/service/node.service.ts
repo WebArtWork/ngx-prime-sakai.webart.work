@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { TreeNode } from 'primeng/api';
+import { TreeNode } from '@wawjs/ngx-prime/api';
 
 @Injectable()
 export class NodeService {
