@@ -59,6 +59,23 @@ and a new `@wawjs/ngx-prime` release.
 `forwardRef(() => TableModule)` entry, release a patched `@wawjs/ngx-prime`,
 then bump the dependency here and remove this TODO entry.
 
+**The identical bug also exists for `TreeTable`/`TreeTableModule`:**
+`packages/ngx-prime/src/treetable/treetable.ts:320` has the exact same
+self-referencing pattern:
+
+```ts
+imports: [Bind, SpinnerIcon, NgTemplateOutlet, Paginator, PrimeTemplate, NgClass,
+  NgStyle, forwardRef(() => TTBody), forwardRef(() => TTScrollableView),
+  ArrowDownIcon, ArrowUpIcon, forwardRef(() => TreeTableModule)]
+```
+
+`TreeTableModule` likewise imports/declares `TreeTable` directly, producing
+the same `TreeTableModule -> TreeTableModule` cycle. A repo-wide search
+(`grep -rln "forwardRef(() => .*Module)" packages/ngx-prime/src`) found only
+these two occurrences, so the mistake is isolated to `Table` and `TreeTable`
+and not spread across the rest of `ngx-prime`. Same fix applies: drop the
+`forwardRef(() => TreeTableModule)` entry from `treetable.ts:320`.
+
 **Important side effect discovered while investigating the sidebar bug
 (below):** this NG0200 error is thrown during Angular's change-detection
 pass for *any* view that renders a `Table`, including the dashboard's
