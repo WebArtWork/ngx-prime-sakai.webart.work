@@ -28,6 +28,9 @@ interface expandedRows {
     selector: 'app-table-demo',
     standalone: true,
     imports: [
+        // NOTE: NG0200 "Circular dependency for TableModule" is a known upstream bug in
+        // @wawjs/ngx-prime@22.0.0 (table.ts:403 self-imports TableModule via forwardRef).
+        // See TODO.md at the repo root. Not fixable from this app.
         TableModule,
         MultiSelectModule,
         SelectModule,

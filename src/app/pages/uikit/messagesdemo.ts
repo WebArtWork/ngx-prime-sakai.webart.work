@@ -72,7 +72,7 @@ export class MessagesDemo {
         this.service.add({
             severity: 'info',
             summary: 'Info Message',
-            detail: 'PrimeNG rocks'
+            detail: 'ngx-prime rocks'
         });
     }
 

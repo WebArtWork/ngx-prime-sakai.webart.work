@@ -6,7 +6,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     template: `<div class="layout-footer">
         SAKAI by
-        <a href="https://primeng.org" target="_blank" rel="noopener noreferrer" class="text-primary font-bold hover:underline">PrimeNG</a>
+        <a href="https://github.com/WebArtWork/ngx-prime" target="_blank" rel="noopener noreferrer" class="text-primary font-bold hover:underline">ngx-prime</a>
     </div>`
 })
 export class AppFooter {}
