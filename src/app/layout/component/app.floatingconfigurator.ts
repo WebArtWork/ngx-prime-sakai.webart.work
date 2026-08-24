@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonIcon } from '@wawjs/ngx-prime/button';
 import { StyleClassModule } from '@wawjs/ngx-prime/styleclass';
 import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '@/app/layout/service/layout.service';
@@ -7,13 +7,13 @@ import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'app-floating-configurator',
-    imports: [CommonModule, ButtonModule, StyleClassModule, AppConfigurator],
+    imports: [CommonModule, ButtonDirective, ButtonIcon, StyleClassModule, AppConfigurator],
     changeDetection: ChangeDetectionStrategy.Eager,
     template: `
         <div class="flex gap-4 top-8 right-8" [ngClass]="{ fixed: float() }">
-            <p-button type="button" (onClick)="toggleDarkMode()" [rounded]="true" [icon]="isDarkTheme() ? 'pi pi-moon' : 'pi pi-sun'" severity="secondary" />
+            <button pButton type="button" (click)="toggleDarkMode()" [rounded]="true" severity="secondary"><i [class]="isDarkTheme() ? 'pi pi-moon' : 'pi pi-sun'" pButtonIcon></i></button>
             <div class="relative">
-                <p-button icon="pi pi-palette" pStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true" type="button" rounded />
+                <button pButton pStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true" type="button" rounded><i class="pi pi-palette" pButtonIcon></i></button>
                 <app-configurator />
             </div>
         </div>

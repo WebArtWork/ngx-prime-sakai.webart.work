@@ -1,70 +1,70 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MenuItem } from '@wawjs/ngx-prime/api';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel, ButtonIcon } from '@wawjs/ngx-prime/button';
 import { ButtonGroupModule } from '@wawjs/ngx-prime/buttongroup';
 import { SplitButtonModule } from '@wawjs/ngx-prime/splitbutton';
 
 @Component({
     selector: 'app-button-demo',
     standalone: true,
-    imports: [ButtonModule, ButtonGroupModule, SplitButtonModule],
+    imports: [ButtonDirective, ButtonLabel, ButtonIcon, ButtonGroupModule, SplitButtonModule],
     changeDetection: ChangeDetectionStrategy.Eager,
     template: `<div class="flex flex-col md:flex-row gap-8">
         <div class="md:w-1/2">
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Default</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button label="Submit"></p-button>
-                    <p-button label="Disabled" [disabled]="true"></p-button>
-                    <p-button label="Link" class="p-button-link" />
+                    <button pButton><span pButtonLabel>Submit</span></button>
+                    <button pButton [disabled]="true"><span pButtonLabel>Disabled</span></button>
+                    <button pButton class="p-button-link"><span pButtonLabel>Link</span></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Severities</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button label="Primary" />
-                    <p-button label="Secondary" severity="secondary" />
-                    <p-button label="Success" severity="success" />
-                    <p-button label="Info" severity="info" />
-                    <p-button label="Warn" severity="warn" />
-                    <p-button label="Help" severity="help" />
-                    <p-button label="Danger" severity="danger" />
-                    <p-button label="Contrast" severity="contrast" />
+                    <button pButton><span pButtonLabel>Primary</span></button>
+                    <button pButton severity="secondary"><span pButtonLabel>Secondary</span></button>
+                    <button pButton severity="success"><span pButtonLabel>Success</span></button>
+                    <button pButton severity="info"><span pButtonLabel>Info</span></button>
+                    <button pButton severity="warn"><span pButtonLabel>Warn</span></button>
+                    <button pButton severity="help"><span pButtonLabel>Help</span></button>
+                    <button pButton severity="danger"><span pButtonLabel>Danger</span></button>
+                    <button pButton severity="contrast"><span pButtonLabel>Contrast</span></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Text</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button label="Primary" text />
-                    <p-button label="Secondary" severity="secondary" text />
-                    <p-button label="Success" severity="success" text />
-                    <p-button label="Info" severity="info" text />
-                    <p-button label="Warn" severity="warn" text />
-                    <p-button label="Help" severity="help" text />
-                    <p-button label="Danger" severity="danger" text />
-                    <p-button label="Plain" text />
+                    <button pButton text><span pButtonLabel>Primary</span></button>
+                    <button pButton severity="secondary" text><span pButtonLabel>Secondary</span></button>
+                    <button pButton severity="success" text><span pButtonLabel>Success</span></button>
+                    <button pButton severity="info" text><span pButtonLabel>Info</span></button>
+                    <button pButton severity="warn" text><span pButtonLabel>Warn</span></button>
+                    <button pButton severity="help" text><span pButtonLabel>Help</span></button>
+                    <button pButton severity="danger" text><span pButtonLabel>Danger</span></button>
+                    <button pButton text><span pButtonLabel>Plain</span></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Outlined</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button label="Primary" outlined />
-                    <p-button label="Secondary" severity="secondary" outlined />
-                    <p-button label="Success" severity="success" outlined />
-                    <p-button label="Info" severity="info" outlined />
-                    <p-button label="warn" severity="warn" outlined />
-                    <p-button label="Help" severity="help" outlined />
-                    <p-button label="Danger" severity="danger" outlined />
-                    <p-button label="Contrast" severity="contrast" outlined />
+                    <button pButton outlined><span pButtonLabel>Primary</span></button>
+                    <button pButton severity="secondary" outlined><span pButtonLabel>Secondary</span></button>
+                    <button pButton severity="success" outlined><span pButtonLabel>Success</span></button>
+                    <button pButton severity="info" outlined><span pButtonLabel>Info</span></button>
+                    <button pButton severity="warn" outlined><span pButtonLabel>warn</span></button>
+                    <button pButton severity="help" outlined><span pButtonLabel>Help</span></button>
+                    <button pButton severity="danger" outlined><span pButtonLabel>Danger</span></button>
+                    <button pButton severity="contrast" outlined><span pButtonLabel>Contrast</span></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Group</div>
                 <div class="flex flex-wrap gap-2">
                     <p-buttongroup>
-                        <p-button label="Save" icon="pi pi-check" />
-                        <p-button label="Delete" icon="pi pi-trash" />
-                        <p-button label="Cancel" icon="pi pi-times" />
+                        <button pButton><i class="pi pi-check" pButtonIcon></i><span pButtonLabel>Save</span></button>
+                        <button pButton><i class="pi pi-trash" pButtonIcon></i><span pButtonLabel>Delete</span></button>
+                        <button pButton><i class="pi pi-times" pButtonIcon></i><span pButtonLabel>Cancel</span></button>
                     </p-buttongroup>
                 </div>
             </div>
@@ -84,13 +84,13 @@ import { SplitButtonModule } from '@wawjs/ngx-prime/splitbutton';
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Templating</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button type="button">
+                    <button pButton type="button">
                         <img alt="logo" src="https://primefaces.org/cdn/primeng/images/logo.svg" style="width: 1.5rem" />
-                    </p-button>
-                    <p-button type="button" outlined severity="success">
+                    </button>
+                    <button pButton type="button" outlined severity="success">
                         <img alt="logo" src="https://primefaces.org/cdn/primeng/images/logo.svg" style="width: 1.5rem" />
                         <span class="text-bold">ngx-prime</span>
-                    </p-button>
+                    </button>
                 </div>
             </div>
         </div>
@@ -98,80 +98,80 @@ import { SplitButtonModule } from '@wawjs/ngx-prime/splitbutton';
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Icons</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button icon="pi pi-bookmark"></p-button>
-                    <p-button label="Bookmark" icon="pi pi-bookmark"></p-button>
-                    <p-button label="Bookmark" icon="pi pi-bookmark" iconPos="right"></p-button>
+                    <button pButton><i class="pi pi-bookmark" pButtonIcon></i></button>
+                    <button pButton><i class="pi pi-bookmark" pButtonIcon></i><span pButtonLabel>Bookmark</span></button>
+                    <button pButton iconPos="right"><span pButtonLabel>Bookmark</span><i class="pi pi-bookmark" pButtonIcon></i></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Raised</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button label="Primary" raised />
-                    <p-button label="Secondary" severity="secondary" raised />
-                    <p-button label="Success" severity="success" raised />
-                    <p-button label="Info" severity="info" raised />
-                    <p-button label="Warn" severity="warn" raised />
-                    <p-button label="Help" severity="help" raised />
-                    <p-button label="Danger" severity="danger" raised />
-                    <p-button label="Contrast" severity="contrast" raised />
+                    <button pButton raised><span pButtonLabel>Primary</span></button>
+                    <button pButton severity="secondary" raised><span pButtonLabel>Secondary</span></button>
+                    <button pButton severity="success" raised><span pButtonLabel>Success</span></button>
+                    <button pButton severity="info" raised><span pButtonLabel>Info</span></button>
+                    <button pButton severity="warn" raised><span pButtonLabel>Warn</span></button>
+                    <button pButton severity="help" raised><span pButtonLabel>Help</span></button>
+                    <button pButton severity="danger" raised><span pButtonLabel>Danger</span></button>
+                    <button pButton severity="contrast" raised><span pButtonLabel>Contrast</span></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Rounded</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button label="Primary" rounded />
-                    <p-button label="Secondary" severity="secondary" rounded />
-                    <p-button label="Success" severity="success" rounded />
-                    <p-button label="Info" severity="info" rounded />
-                    <p-button label="Warn" severity="warn" rounded />
-                    <p-button label="Help" severity="help" rounded />
-                    <p-button label="Danger" severity="danger" rounded />
-                    <p-button label="Contrast" severity="contrast" rounded />
+                    <button pButton rounded><span pButtonLabel>Primary</span></button>
+                    <button pButton severity="secondary" rounded><span pButtonLabel>Secondary</span></button>
+                    <button pButton severity="success" rounded><span pButtonLabel>Success</span></button>
+                    <button pButton severity="info" rounded><span pButtonLabel>Info</span></button>
+                    <button pButton severity="warn" rounded><span pButtonLabel>Warn</span></button>
+                    <button pButton severity="help" rounded><span pButtonLabel>Help</span></button>
+                    <button pButton severity="danger" rounded><span pButtonLabel>Danger</span></button>
+                    <button pButton severity="contrast" rounded><span pButtonLabel>Contrast</span></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Rounded Icons</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button icon="pi pi-check" rounded />
-                    <p-button icon="pi pi-bookmark" severity="secondary" rounded />
-                    <p-button icon="pi pi-search" severity="success" rounded />
-                    <p-button icon="pi pi-user" severity="info" rounded />
-                    <p-button icon="pi pi-bell" severity="warn" rounded />
-                    <p-button icon="pi pi-heart" severity="help" rounded />
-                    <p-button icon="pi pi-times" severity="danger" rounded />
+                    <button pButton rounded><i class="pi pi-check" pButtonIcon></i></button>
+                    <button pButton severity="secondary" rounded><i class="pi pi-bookmark" pButtonIcon></i></button>
+                    <button pButton severity="success" rounded><i class="pi pi-search" pButtonIcon></i></button>
+                    <button pButton severity="info" rounded><i class="pi pi-user" pButtonIcon></i></button>
+                    <button pButton severity="warn" rounded><i class="pi pi-bell" pButtonIcon></i></button>
+                    <button pButton severity="help" rounded><i class="pi pi-heart" pButtonIcon></i></button>
+                    <button pButton severity="danger" rounded><i class="pi pi-times" pButtonIcon></i></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Rounded Text</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button icon="pi pi-check" text raised rounded />
-                    <p-button icon="pi pi-bookmark" severity="secondary" text raised rounded />
-                    <p-button icon="pi pi-search" severity="success" text raised rounded />
-                    <p-button icon="pi pi-user" severity="info" text raised rounded />
-                    <p-button icon="pi pi-bell" severity="warn" text raised rounded />
-                    <p-button icon="pi pi-heart" severity="help" text raised rounded />
-                    <p-button icon="pi pi-times" severity="danger" text raised rounded />
+                    <button pButton text raised rounded><i class="pi pi-check" pButtonIcon></i></button>
+                    <button pButton severity="secondary" text raised rounded><i class="pi pi-bookmark" pButtonIcon></i></button>
+                    <button pButton severity="success" text raised rounded><i class="pi pi-search" pButtonIcon></i></button>
+                    <button pButton severity="info" text raised rounded><i class="pi pi-user" pButtonIcon></i></button>
+                    <button pButton severity="warn" text raised rounded><i class="pi pi-bell" pButtonIcon></i></button>
+                    <button pButton severity="help" text raised rounded><i class="pi pi-heart" pButtonIcon></i></button>
+                    <button pButton severity="danger" text raised rounded><i class="pi pi-times" pButtonIcon></i></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Rounded Outlined</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button icon="pi pi-check" rounded outlined />
-                    <p-button icon="pi pi-bookmark" severity="secondary" rounded outlined />
-                    <p-button icon="pi pi-search" severity="success" rounded outlined />
-                    <p-button icon="pi pi-user" severity="info" rounded outlined />
-                    <p-button icon="pi pi-bell" severity="warn" rounded outlined />
-                    <p-button icon="pi pi-heart" severity="help" rounded outlined />
-                    <p-button icon="pi pi-times" severity="danger" rounded outlined />
+                    <button pButton rounded outlined><i class="pi pi-check" pButtonIcon></i></button>
+                    <button pButton severity="secondary" rounded outlined><i class="pi pi-bookmark" pButtonIcon></i></button>
+                    <button pButton severity="success" rounded outlined><i class="pi pi-search" pButtonIcon></i></button>
+                    <button pButton severity="info" rounded outlined><i class="pi pi-user" pButtonIcon></i></button>
+                    <button pButton severity="warn" rounded outlined><i class="pi pi-bell" pButtonIcon></i></button>
+                    <button pButton severity="help" rounded outlined><i class="pi pi-heart" pButtonIcon></i></button>
+                    <button pButton severity="danger" rounded outlined><i class="pi pi-times" pButtonIcon></i></button>
                 </div>
             </div>
             <div class="card flex flex-col gap-4">
                 <div class="font-semibold text-xl">Loading</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button type="button" label="Search" icon="pi pi-search" [loading]="loading[0]" (click)="load(0)" />
-                    <p-button type="button" label="Search" icon="pi pi-search" iconPos="right" [loading]="loading[1]" (click)="load(1)" />
-                    <p-button type="button" styleClass="h-full" icon="pi pi-search" [loading]="loading[2]" (click)="load(2)" />
-                    <p-button type="button" label="Search" [loading]="loading[3]" (click)="load(3)" />
+                    <button pButton type="button" [loading]="loading[0]" (click)="load(0)"><i class="pi pi-search" pButtonIcon></i><span pButtonLabel>Search</span></button>
+                    <button pButton type="button" iconPos="right" [loading]="loading[1]" (click)="load(1)"><span pButtonLabel>Search</span><i class="pi pi-search" pButtonIcon></i></button>
+                    <button pButton type="button" styleClass="h-full" [loading]="loading[2]" (click)="load(2)"><i class="pi pi-search" pButtonIcon></i></button>
+                    <button pButton type="button" [loading]="loading[3]" (click)="load(3)"><span pButtonLabel>Search</span></button>
                 </div>
             </div>
         </div>

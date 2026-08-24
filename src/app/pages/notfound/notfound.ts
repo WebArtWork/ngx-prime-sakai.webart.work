@@ -1,12 +1,12 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel } from '@wawjs/ngx-prime/button';
 import { AppFloatingConfigurator } from '../../layout/component/app.floatingconfigurator';
 
 @Component({
     selector: 'app-notfound',
     standalone: true,
-    imports: [RouterModule, AppFloatingConfigurator, ButtonModule],
+    imports: [RouterModule, AppFloatingConfigurator, ButtonDirective, ButtonLabel],
     changeDetection: ChangeDetectionStrategy.Eager,
     template: ` <app-floating-configurator />
         <div class="flex items-center justify-center min-h-screen overflow-hidden">
@@ -60,7 +60,7 @@ import { AppFloatingConfigurator } from '../../layout/component/app.floatingconf
                                 <span class="text-surface-600 dark:text-surface-200 lg:text-xl">Accumsan in nisl nisi scelerisque</span>
                             </span>
                         </a>
-                        <p-button label="Go to Dashboard" routerLink="/" />
+                        <button pButton routerLink="/"><span pButtonLabel>Go to Dashboard</span></button>
                     </div>
                 </div>
             </div>

@@ -3,7 +3,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AvatarModule } from '@wawjs/ngx-prime/avatar';
 import { AvatarGroupModule } from '@wawjs/ngx-prime/avatargroup';
 import { BadgeModule } from '@wawjs/ngx-prime/badge';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel, ButtonIcon } from '@wawjs/ngx-prime/button';
 import { ChipModule } from '@wawjs/ngx-prime/chip';
 import { OverlayBadgeModule } from '@wawjs/ngx-prime/overlaybadge';
 import { ProgressBarModule } from '@wawjs/ngx-prime/progressbar';
@@ -15,7 +15,7 @@ import { TagModule } from '@wawjs/ngx-prime/tag';
 @Component({
     selector: 'app-misc-demo',
     standalone: true,
-    imports: [CommonModule, ProgressBarModule, BadgeModule, AvatarModule, ScrollPanelModule, TagModule, ChipModule, ButtonModule, SkeletonModule, AvatarGroupModule, ScrollTopModule, OverlayBadgeModule],
+    imports: [CommonModule, ProgressBarModule, BadgeModule, AvatarModule, ScrollPanelModule, TagModule, ChipModule, ButtonDirective, ButtonLabel, ButtonIcon, SkeletonModule, AvatarGroupModule, ScrollTopModule, OverlayBadgeModule],
     changeDetection: ChangeDetectionStrategy.Eager,
     template: `
         <div class="card">
@@ -57,8 +57,8 @@ import { TagModule } from '@wawjs/ngx-prime/tag';
 
                     <div class="font-semibold my-4">Button</div>
                     <div class="flex gap-2">
-                        <p-button label="Emails" badge="8"></p-button>
-                        <p-button label="Messages" icon="pi pi-users" severity="warn" badge="8" badgeSeverity="danger"></p-button>
+                        <button pButton badge="8"><span pButtonLabel>Emails</span></button>
+                        <button pButton severity="warn" badge="8" badgeSeverity="danger"><i class="pi pi-users" pButtonIcon></i><span pButtonLabel>Messages</span></button>
                     </div>
 
                     <div class="font-semibold my-4">Sizes</div>

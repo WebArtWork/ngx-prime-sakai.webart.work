@@ -1,12 +1,12 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel } from '@wawjs/ngx-prime/button';
 import { RippleModule } from '@wawjs/ngx-prime/ripple';
 import { AppFloatingConfigurator } from '../../layout/component/app.floatingconfigurator';
 
 @Component({
     selector: 'app-error',
-    imports: [ButtonModule, RippleModule, RouterModule, AppFloatingConfigurator, ButtonModule],
+    imports: [ButtonDirective, ButtonLabel, RippleModule, RouterModule, AppFloatingConfigurator],
     standalone: true,
     changeDetection: ChangeDetectionStrategy.Eager,
     template: ` <app-floating-configurator />
@@ -22,7 +22,7 @@ import { AppFloatingConfigurator } from '../../layout/component/app.floatingconf
                             <span class="text-muted-color mb-8">Requested resource is not available.</span>
                             <img src="https://primefaces.org/cdn/templates/sakai/auth/asset-error.svg" alt="Error" class="mb-8" width="80%" />
                             <div class="col-span-12 mt-8 text-center">
-                                <p-button label="Go to Dashboard" routerLink="/" severity="danger" />
+                                <button pButton routerLink="/" severity="danger"><span pButtonLabel>Go to Dashboard</span></button>
                             </div>
                         </div>
                     </div>

@@ -1,9 +1,9 @@
 import { Component, OnInit, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ConfirmationService, MessageService } from '@wawjs/ngx-prime/api';
-import { Table, TableModule } from '@wawjs/ngx-prime/table';
+import { SortableColumn, SortIcon, Table, TableCheckbox, TableHeaderCheckbox } from '@wawjs/ngx-prime/table';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel, ButtonIcon } from '@wawjs/ngx-prime/button';
 import { RippleModule } from '@wawjs/ngx-prime/ripple';
 import { ToastModule } from '@wawjs/ngx-prime/toast';
 import { ToolbarModule } from '@wawjs/ngx-prime/toolbar';
@@ -11,8 +11,8 @@ import { RatingModule } from '@wawjs/ngx-prime/rating';
 import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
 import { TextareaModule } from '@wawjs/ngx-prime/textarea';
 import { SelectModule } from '@wawjs/ngx-prime/select';
-import { RadioButtonModule } from '@wawjs/ngx-prime/radiobutton';
-import { InputNumberModule } from '@wawjs/ngx-prime/inputnumber';
+import { RadioButtonDirective } from '@wawjs/ngx-prime/radiobutton';
+import { InputNumberModule, InputNumberDirective } from '@wawjs/ngx-prime/inputnumber';
 import { DialogModule } from '@wawjs/ngx-prime/dialog';
 import { TagModule } from '@wawjs/ngx-prime/tag';
 import { InputIconModule } from '@wawjs/ngx-prime/inputicon';
@@ -36,9 +36,15 @@ interface ExportColumn {
     standalone: true,
     imports: [
         CommonModule,
-        TableModule,
+        Table,
+        SortableColumn,
+        SortIcon,
+        TableHeaderCheckbox,
+        TableCheckbox,
         FormsModule,
-        ButtonModule,
+        ButtonDirective,
+        ButtonLabel,
+        ButtonIcon,
         RippleModule,
         ToastModule,
         ToolbarModule,
@@ -46,8 +52,9 @@ interface ExportColumn {
         InputTextModule,
         TextareaModule,
         SelectModule,
-        RadioButtonModule,
+        RadioButtonDirective,
         InputNumberModule,
+        InputNumberDirective,
         DialogModule,
         TagModule,
         InputIconModule,
@@ -57,12 +64,21 @@ interface ExportColumn {
     template: `
         <p-toolbar styleClass="mb-6">
             <ng-template #start>
-                <p-button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (onClick)="openNew()" />
-                <p-button severity="secondary" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
+                <button type="button" pButton severity="secondary" class="mr-2" (click)="openNew()">
+                    <i class="pi pi-plus" pButtonIcon></i>
+                    <span pButtonLabel>New</span>
+                </button>
+                <button type="button" pButton severity="secondary" outlined (click)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length">
+                    <i class="pi pi-trash" pButtonIcon></i>
+                    <span pButtonLabel>Delete</span>
+                </button>
             </ng-template>
 
             <ng-template #end>
-                <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV()" />
+                <button type="button" pButton severity="secondary" (click)="exportCSV()">
+                    <i class="pi pi-upload" pButtonIcon></i>
+                    <span pButtonLabel>Export</span>
+                </button>
             </ng-template>
         </p-toolbar>
 
@@ -139,8 +155,12 @@ interface ExportColumn {
                         <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
                     </td>
                     <td>
-                        <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
-                        <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
+                        <button type="button" pButton class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)">
+                            <i class="pi pi-pencil" pButtonIcon></i>
+                        </button>
+                        <button type="button" pButton severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)">
+                            <i class="pi pi-trash" pButtonIcon></i>
+                        </button>
                     </td>
                 </tr>
             </ng-template>
@@ -169,19 +189,19 @@ interface ExportColumn {
                         <span class="block font-bold mb-4">Category</span>
                         <div class="grid grid-cols-12 gap-4">
                             <div class="flex items-center gap-2 col-span-6">
-                                <p-radiobutton id="category1" name="category" value="Accessories" [(ngModel)]="product.category" />
+                                <input type="radio" pRadioButton id="category1" name="category" value="Accessories" [(ngModel)]="product.category" />
                                 <label for="category1">Accessories</label>
                             </div>
                             <div class="flex items-center gap-2 col-span-6">
-                                <p-radiobutton id="category2" name="category" value="Clothing" [(ngModel)]="product.category" />
+                                <input type="radio" pRadioButton id="category2" name="category" value="Clothing" [(ngModel)]="product.category" />
                                 <label for="category2">Clothing</label>
                             </div>
                             <div class="flex items-center gap-2 col-span-6">
-                                <p-radiobutton id="category3" name="category" value="Electronics" [(ngModel)]="product.category" />
+                                <input type="radio" pRadioButton id="category3" name="category" value="Electronics" [(ngModel)]="product.category" />
                                 <label for="category3">Electronics</label>
                             </div>
                             <div class="flex items-center gap-2 col-span-6">
-                                <p-radiobutton id="category4" name="category" value="Fitness" [(ngModel)]="product.category" />
+                                <input type="radio" pRadioButton id="category4" name="category" value="Fitness" [(ngModel)]="product.category" />
                                 <label for="category4">Fitness</label>
                             </div>
                         </div>
@@ -194,15 +214,21 @@ interface ExportColumn {
                         </div>
                         <div class="col-span-6">
                             <label for="quantity" class="block font-bold mb-3">Quantity</label>
-                            <p-inputnumber id="quantity" [(ngModel)]="product.quantity" fluid />
+                            <input type="number" pInputNumber id="quantity" [(ngModel)]="product.quantity" class="w-full" />
                         </div>
                     </div>
                 </div>
             </ng-template>
 
             <ng-template #footer>
-                <p-button label="Cancel" icon="pi pi-times" text (click)="hideDialog()" />
-                <p-button label="Save" icon="pi pi-check" (click)="saveProduct()" />
+                <button type="button" pButton text (click)="hideDialog()">
+                    <i class="pi pi-times" pButtonIcon></i>
+                    <span pButtonLabel>Cancel</span>
+                </button>
+                <button type="button" pButton (click)="saveProduct()">
+                    <i class="pi pi-check" pButtonIcon></i>
+                    <span pButtonLabel>Save</span>
+                </button>
             </ng-template>
         </p-dialog>
 

@@ -1,31 +1,31 @@
 import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel } from '@wawjs/ngx-prime/button';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { CheckboxModule } from '@wawjs/ngx-prime/checkbox';
-import { RadioButtonModule } from '@wawjs/ngx-prime/radiobutton';
-import { SelectButtonModule } from '@wawjs/ngx-prime/selectbutton';
+import { CheckboxDirective } from '@wawjs/ngx-prime/checkbox';
+import { RadioButtonDirective } from '@wawjs/ngx-prime/radiobutton';
+import { SelectButtonDirective, SelectButtonOptionDirective } from '@wawjs/ngx-prime/selectbutton';
 import { InputGroupModule } from '@wawjs/ngx-prime/inputgroup';
 import { FluidModule } from '@wawjs/ngx-prime/fluid';
 import { IconFieldModule } from '@wawjs/ngx-prime/iconfield';
 import { InputIconModule } from '@wawjs/ngx-prime/inputicon';
 import { FloatLabelModule } from '@wawjs/ngx-prime/floatlabel';
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from '@wawjs/ngx-prime/autocomplete';
-import { InputNumberModule } from '@wawjs/ngx-prime/inputnumber';
-import { SliderModule } from '@wawjs/ngx-prime/slider';
+import { InputNumberDirective, InputNumberModule } from '@wawjs/ngx-prime/inputnumber';
+import { RangeDirective } from '@wawjs/ngx-prime/slider';
 import { RatingModule } from '@wawjs/ngx-prime/rating';
-import { ColorPickerModule } from '@wawjs/ngx-prime/colorpicker';
+import { ColorPickerDirective } from '@wawjs/ngx-prime/colorpicker';
 import { KnobModule } from '@wawjs/ngx-prime/knob';
 import { SelectModule } from '@wawjs/ngx-prime/select';
 import { DatePickerModule } from '@wawjs/ngx-prime/datepicker';
-import { ToggleSwitchModule } from '@wawjs/ngx-prime/toggleswitch';
+import { ToggleSwitchDirective } from '@wawjs/ngx-prime/toggleswitch';
 import { TreeSelectModule } from '@wawjs/ngx-prime/treeselect';
 import { MultiSelectModule } from '@wawjs/ngx-prime/multiselect';
 import { ListboxModule } from '@wawjs/ngx-prime/listbox';
 import { InputGroupAddonModule } from '@wawjs/ngx-prime/inputgroupaddon';
 import { TextareaModule } from '@wawjs/ngx-prime/textarea';
-import { ToggleButtonModule } from '@wawjs/ngx-prime/togglebutton';
+import { ToggleButtonDirective } from '@wawjs/ngx-prime/togglebutton';
 import { CountryService } from '@/app/pages/service/country.service';
 import { NodeService } from '@/app/pages/service/node.service';
 import { TreeNode } from '@wawjs/ngx-prime/api';
@@ -38,25 +38,28 @@ import { Country } from '@/app/pages/service/customer.service';
         CommonModule,
         FormsModule,
         InputTextModule,
-        ButtonModule,
-        CheckboxModule,
-        RadioButtonModule,
-        SelectButtonModule,
+        ButtonDirective,
+        ButtonLabel,
+        CheckboxDirective,
+        RadioButtonDirective,
+        SelectButtonDirective,
+        SelectButtonOptionDirective,
         InputGroupModule,
         FluidModule,
         IconFieldModule,
         InputIconModule,
         FloatLabelModule,
         AutoCompleteModule,
+        InputNumberDirective,
         InputNumberModule,
-        SliderModule,
+        RangeDirective,
         RatingModule,
-        ColorPickerModule,
+        ColorPickerDirective,
         KnobModule,
         SelectModule,
         DatePickerModule,
-        ToggleButtonModule,
-        ToggleSwitchModule,
+        ToggleButtonDirective,
+        ToggleSwitchDirective,
         TreeSelectModule,
         MultiSelectModule,
         ListboxModule,
@@ -105,7 +108,7 @@ import { Country } from '@/app/pages/service/customer.service';
                 <div class="card flex flex-col gap-4">
                     <div class="font-semibold text-xl">Slider</div>
                     <input pInputText [(ngModel)]="sliderValue" type="number" />
-                    <p-slider [(ngModel)]="sliderValue" />
+                    <input type="range" pRange [(ngModel)]="sliderValue" />
 
                     <div class="flex flex-row mt-6">
                         <div class="flex flex-col gap-4 w-1/2">
@@ -114,7 +117,7 @@ import { Country } from '@/app/pages/service/customer.service';
                         </div>
                         <div class="flex flex-col gap-4 w-1/2">
                             <div class="font-semibold text-xl">ColorPicker</div>
-                            <p-colorpicker [style]="{ width: '2rem' }" [(ngModel)]="colorValue" />
+                            <input type="color" pColorPicker [style]="{ width: '2rem' }" [(ngModel)]="colorValue" />
                         </div>
                     </div>
 
@@ -127,15 +130,15 @@ import { Country } from '@/app/pages/service/customer.service';
                     <div class="font-semibold text-xl">RadioButton</div>
                     <div class="flex flex-col md:flex-row gap-4">
                         <div class="flex items-center">
-                            <p-radiobutton id="option1" name="option" value="Chicago" [(ngModel)]="radioValue" />
+                            <input type="radio" pRadioButton id="option1" name="option" value="Chicago" [(ngModel)]="radioValue" />
                             <label for="option1" class="leading-none ml-2">Chicago</label>
                         </div>
                         <div class="flex items-center">
-                            <p-radiobutton id="option2" name="option" value="Los Angeles" [(ngModel)]="radioValue" />
+                            <input type="radio" pRadioButton id="option2" name="option" value="Los Angeles" [(ngModel)]="radioValue" />
                             <label for="option2" class="leading-none ml-2">Los Angeles</label>
                         </div>
                         <div class="flex items-center">
-                            <p-radiobutton id="option3" name="option" value="New York" [(ngModel)]="radioValue" />
+                            <input type="radio" pRadioButton id="option3" name="option" value="New York" [(ngModel)]="radioValue" />
                             <label for="option3" class="leading-none ml-2">New York</label>
                         </div>
                     </div>
@@ -143,21 +146,21 @@ import { Country } from '@/app/pages/service/customer.service';
                     <div class="font-semibold text-xl">Checkbox</div>
                     <div class="flex flex-col md:flex-row gap-4">
                         <div class="flex items-center">
-                            <p-checkbox id="checkOption1" name="option" value="Chicago" [(ngModel)]="checkboxValue" />
+                            <input type="checkbox" pCheckbox id="checkOption1" name="option" value="Chicago" [(ngModel)]="checkboxValue" />
                             <label for="checkOption1" class="ml-2">Chicago</label>
                         </div>
                         <div class="flex items-center">
-                            <p-checkbox id="checkOption2" name="option" value="Los Angeles" [(ngModel)]="checkboxValue" />
+                            <input type="checkbox" pCheckbox id="checkOption2" name="option" value="Los Angeles" [(ngModel)]="checkboxValue" />
                             <label for="checkOption2" class="ml-2">Los Angeles</label>
                         </div>
                         <div class="flex items-center">
-                            <p-checkbox id="checkOption3" name="option" value="New York" [(ngModel)]="checkboxValue" />
+                            <input type="checkbox" pCheckbox id="checkOption3" name="option" value="New York" [(ngModel)]="checkboxValue" />
                             <label for="checkOption3" class="ml-2">New York</label>
                         </div>
                     </div>
 
                     <div class="font-semibold text-xl">ToggleSwitch</div>
-                    <p-toggleswitch [(ngModel)]="switchValue" />
+                    <input type="checkbox" pToggleSwitch [(ngModel)]="switchValue" />
                 </div>
 
                 <div class="card flex flex-col gap-4">
@@ -191,10 +194,14 @@ import { Country } from '@/app/pages/service/customer.service';
 
                 <div class="card flex flex-col gap-4">
                     <div class="font-semibold text-xl">ToggleButton</div>
-                    <p-togglebutton [(ngModel)]="toggleValue" onLabel="Yes" offLabel="No" [style]="{ width: '10em' }" />
+                    <button pToggleButton [(pressed)]="toggleValue" [style]="{ width: '10em' }">{{ toggleValue ? 'Yes' : 'No' }}</button>
 
                     <div class="font-semibold text-xl">SelectButton</div>
-                    <p-selectbutton [(ngModel)]="selectButtonValue" [options]="selectButtonValues" optionLabel="name" />
+                    <div pSelectButton [(value)]="selectButtonValue" aria-label="Options">
+                        @for (option of selectButtonValues; track option.name) {
+                            <button pSelectButtonOption [value]="option">{{ option.name }}</button>
+                        }
+                    </div>
                 </div>
             </div>
         </p-fluid>
@@ -216,19 +223,19 @@ import { Country } from '@/app/pages/service/customer.service';
                         <p-inputgroup-addon>
                             <i class="pi pi-star-fill"></i>
                         </p-inputgroup-addon>
-                        <p-inputnumber placeholder="Price" />
+                        <input type="number" pInputNumber placeholder="Price" />
                         <p-inputgroup-addon>$</p-inputgroup-addon>
                         <p-inputgroup-addon>.00</p-inputgroup-addon>
                     </p-inputgroup>
                 </div>
                 <div class="flex flex-col md:flex-row gap-6">
                     <p-inputgroup>
-                        <p-button label="Search" />
+                        <button pButton><span pButtonLabel>Search</span></button>
                         <input pInputText placeholder="Keyword" />
                     </p-inputgroup>
                     <p-inputgroup>
                         <p-inputgroup-addon>
-                            <p-checkbox [(ngModel)]="inputGroupValue" [binary]="true" />
+                            <input type="checkbox" pCheckbox [(ngModel)]="inputGroupValue" [binary]="true" />
                         </p-inputgroup-addon>
                         <input pInputText placeholder="Confirm" />
                     </p-inputgroup>

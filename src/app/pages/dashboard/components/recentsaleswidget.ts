@@ -1,6 +1,6 @@
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RippleModule } from '@wawjs/ngx-prime/ripple';
-import { TableModule } from '@wawjs/ngx-prime/table';
+import { SortableColumn, SortIcon, Table } from '@wawjs/ngx-prime/table';
 import { ButtonModule } from '@wawjs/ngx-prime/button';
 import { CommonModule } from '@angular/common';
 import { Product, ProductService } from '@/app/pages/service/product.service';
@@ -8,7 +8,7 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
 @Component({
     standalone: true,
     selector: 'app-recent-sales-widget',
-    imports: [CommonModule, TableModule, ButtonModule, RippleModule],
+    imports: [CommonModule, Table, SortableColumn, SortIcon, ButtonModule, RippleModule],
     template: `<div class="card mb-8!">
         <div class="font-semibold text-xl mb-4">Recent Sales</div>
         <p-table [value]="products()" [paginator]="true" [rows]="5" responsiveLayout="scroll">

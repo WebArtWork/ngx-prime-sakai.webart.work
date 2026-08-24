@@ -4,13 +4,13 @@ import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
 import { MultiSelectModule } from '@wawjs/ngx-prime/multiselect';
 import { SelectModule } from '@wawjs/ngx-prime/select';
 import { SliderModule } from '@wawjs/ngx-prime/slider';
-import { Table, TableModule } from '@wawjs/ngx-prime/table';
+import { ColumnFilter, FrozenColumn, RowGroupHeader, RowToggler, SortableColumn, SortIcon, Table } from '@wawjs/ngx-prime/table';
 import { ProgressBarModule } from '@wawjs/ngx-prime/progressbar';
-import { ToggleButtonModule } from '@wawjs/ngx-prime/togglebutton';
+import { ToggleButtonDirective } from '@wawjs/ngx-prime/togglebutton';
 import { ToastModule } from '@wawjs/ngx-prime/toast';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonIcon } from '@wawjs/ngx-prime/button';
 import { RatingModule } from '@wawjs/ngx-prime/rating';
 import { RippleModule } from '@wawjs/ngx-prime/ripple';
 import { InputIconModule } from '@wawjs/ngx-prime/inputicon';
@@ -28,10 +28,13 @@ interface expandedRows {
     selector: 'app-table-demo',
     standalone: true,
     imports: [
-        // NOTE: NG0200 "Circular dependency for TableModule" is a known upstream bug in
-        // @wawjs/ngx-prime@22.0.0 (table.ts:403 self-imports TableModule via forwardRef).
-        // See TODO.md at the repo root. Not fixable from this app.
-        TableModule,
+        Table,
+        SortableColumn,
+        SortIcon,
+        ColumnFilter,
+        FrozenColumn,
+        RowToggler,
+        RowGroupHeader,
         MultiSelectModule,
         SelectModule,
         InputIconModule,
@@ -39,11 +42,12 @@ interface expandedRows {
         InputTextModule,
         SliderModule,
         ProgressBarModule,
-        ToggleButtonModule,
+        ToggleButtonDirective,
         ToastModule,
         CommonModule,
         FormsModule,
-        ButtonModule,
+        ButtonDirective,
+        ButtonIcon,
         RatingModule,
         RippleModule,
         IconFieldModule
@@ -206,7 +210,10 @@ interface expandedRows {
 
         <div class="card">
             <div class="font-semibold text-xl mb-4">Frozen Columns</div>
-            <p-togglebutton [(ngModel)]="balanceFrozen" [onIcon]="'pi pi-lock'" offIcon="pi pi-lock-open" [onLabel]="'Balance'" offLabel="Balance" />
+            <button pToggleButton [(pressed)]="balanceFrozen" aria-label="Balance">
+                <i [class]="balanceFrozen ? 'pi pi-lock' : 'pi pi-lock-open'"></i>
+                Balance
+            </button>
 
             <p-table [value]="customers2" [scrollable]="true" scrollHeight="400px" styleClass="mt-4">
                 <ng-template #header>
@@ -261,7 +268,9 @@ interface expandedRows {
                 <ng-template #body let-product let-expanded="expanded">
                     <tr>
                         <td>
-                            <p-button type="button" pRipple [pRowToggler]="product" [text]="true" [rounded]="true" [plain]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                            <button type="button" pButton pRipple [pRowToggler]="product" [text]="true" [rounded]="true" [plain]="true">
+                                <i [class]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" pButtonIcon></i>
+                            </button>
                         </td>
                         <td>{{ product.name }}</td>
                         <td>
@@ -314,7 +323,9 @@ interface expandedRows {
                                                 <p-tag [value]="order.status" [severity]="getSeverity(order.status)" />
                                             </td>
                                             <td>
-                                                <p-button type="button" icon="pi pi-search" />
+                                                <button type="button" pButton>
+                                                    <i class="pi pi-search" pButtonIcon></i>
+                                                </button>
                                             </td>
                                         </tr>
                                     </ng-template>

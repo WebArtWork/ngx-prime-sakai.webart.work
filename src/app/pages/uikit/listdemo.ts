@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonIcon, ButtonLabel } from '@wawjs/ngx-prime/button';
 import { DataViewModule } from '@wawjs/ngx-prime/dataview';
 import { OrderListModule } from '@wawjs/ngx-prime/orderlist';
 import { PickListModule } from '@wawjs/ngx-prime/picklist';
@@ -12,7 +12,7 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
 @Component({
     selector: 'app-list-demo',
     standalone: true,
-    imports: [CommonModule, DataViewModule, FormsModule, SelectButtonModule, PickListModule, OrderListModule, TagModule, ButtonModule],
+    imports: [CommonModule, DataViewModule, FormsModule, SelectButtonModule, PickListModule, OrderListModule, TagModule, ButtonDirective, ButtonLabel, ButtonIcon],
     template: ` <div class="flex flex-col">
         <div class="card">
             <div class="font-semibold text-xl">DataView</div>
@@ -61,8 +61,8 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
                                     <div class="flex flex-col md:items-end gap-8">
                                         <span class="text-xl font-semibold">$ {{ item.price }}</span>
                                         <div class="flex flex-row-reverse md:flex-row gap-2">
-                                            <p-button icon="pi pi-heart" styleClass="h-full" [outlined]="true"></p-button>
-                                            <p-button icon="pi pi-shopping-cart" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" styleClass="flex-auto md:flex-initial whitespace-nowrap"></p-button>
+                                            <button pButton styleClass="h-full" [outlined]="true"><i class="pi pi-heart" pButtonIcon></i></button>
+                                            <button pButton [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" styleClass="flex-auto md:flex-initial whitespace-nowrap"><i class="pi pi-shopping-cart" pButtonIcon></i><span pButtonLabel>Buy Now</span></button>
                                         </div>
                                     </div>
                                 </div>
@@ -113,8 +113,8 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
                                     <div class="flex flex-col gap-6 mt-6">
                                         <span class="text-2xl font-semibold">$ {{ item.price }}</span>
                                         <div class="flex gap-2">
-                                            <p-button icon="pi pi-shopping-cart" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" styleClass="w-full"></p-button>
-                                            <p-button icon="pi pi-heart" styleClass="h-full" [outlined]="true"></p-button>
+                                            <button pButton [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" styleClass="w-full"><i class="pi pi-shopping-cart" pButtonIcon></i><span pButtonLabel>Buy Now</span></button>
+                                            <button pButton styleClass="h-full" [outlined]="true"><i class="pi pi-heart" pButtonIcon></i></button>
                                         </div>
                                     </div>
                                 </div>

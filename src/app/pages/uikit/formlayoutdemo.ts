@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FluidModule } from '@wawjs/ngx-prime/fluid';
 import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel } from '@wawjs/ngx-prime/button';
 import { SelectModule } from '@wawjs/ngx-prime/select';
 import { FormsModule } from '@angular/forms';
 import { TextareaModule } from '@wawjs/ngx-prime/textarea';
@@ -9,7 +9,7 @@ import { TextareaModule } from '@wawjs/ngx-prime/textarea';
 @Component({
     selector: 'app-formlayout-demo',
     standalone: true,
-    imports: [InputTextModule, FluidModule, ButtonModule, SelectModule, FormsModule, TextareaModule],
+    imports: [InputTextModule, FluidModule, ButtonDirective, ButtonLabel, SelectModule, FormsModule, TextareaModule],
     changeDetection: ChangeDetectionStrategy.Eager,
     template: `<p-fluid>
         <div class="flex flex-col md:flex-row gap-8">
@@ -72,7 +72,7 @@ import { TextareaModule } from '@wawjs/ngx-prime/textarea';
                             <label for="lastname1" class="sr-only">Lastname</label>
                             <input pInputText id="lastname1" type="text" placeholder="Lastname" />
                         </div>
-                        <p-button label="Submit" [fluid]="false"></p-button>
+                        <button pButton [fluid]="false"><span pButtonLabel>Submit</span></button>
                     </div>
                 </div>
                 <div class="card flex flex-col gap-4">

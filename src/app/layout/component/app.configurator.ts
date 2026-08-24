@@ -7,7 +7,7 @@ import Aura from '@wawjs/css-prime-themes/aura';
 import Lara from '@wawjs/css-prime-themes/lara';
 import Nora from '@wawjs/css-prime-themes/nora';
 import { NgxPrime } from '@wawjs/ngx-prime/config';
-import { SelectButtonModule } from '@wawjs/ngx-prime/selectbutton';
+import { SelectButtonDirective, SelectButtonOptionDirective } from '@wawjs/ngx-prime/selectbutton';
 import { LayoutService } from '@/app/layout/service/layout.service';
 
 const presets = {
@@ -39,7 +39,7 @@ declare type SurfacesType = {
 @Component({
     selector: 'app-configurator',
     standalone: true,
-    imports: [CommonModule, FormsModule, SelectButtonModule],
+    imports: [CommonModule, FormsModule, SelectButtonDirective, SelectButtonOptionDirective],
     template: `
         <div class="flex flex-col gap-4">
             <div>
@@ -82,11 +82,19 @@ declare type SurfacesType = {
             </div>
             <div class="flex flex-col gap-2">
                 <span class="text-sm text-muted-color font-semibold">Presets</span>
-                <p-selectbutton [options]="presets" [ngModel]="selectedPreset()" (ngModelChange)="onPresetChange($event)" [allowEmpty]="false" size="small" />
+                <div pSelectButton [value]="selectedPreset()" (valueChange)="onPresetChange($event)" aria-label="Presets">
+                    @for (preset of presets; track preset) {
+                        <button pSelectButtonOption [value]="preset">{{ preset }}</button>
+                    }
+                </div>
             </div>
             <div *ngIf="showMenuModeButton()" class="flex flex-col gap-2">
                 <span class="text-sm text-muted-color font-semibold">Menu Mode</span>
-                <p-selectbutton [ngModel]="menuMode()" (ngModelChange)="onMenuModeChange($event)" [options]="menuModeOptions" [allowEmpty]="false" size="small" />
+                <div pSelectButton [value]="menuMode()" (valueChange)="onMenuModeChange($any($event))" aria-label="Menu Mode">
+                    @for (menuModeOption of menuModeOptions; track menuModeOption.value) {
+                        <button pSelectButtonOption [value]="menuModeOption.value">{{ menuModeOption.label }}</button>
+                    }
+                </div>
             </div>
         </div>
     `,

@@ -3,7 +3,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AccordionModule } from '@wawjs/ngx-prime/accordion';
 import { MenuItem } from '@wawjs/ngx-prime/api';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel, ButtonIcon } from '@wawjs/ngx-prime/button';
 import { DividerModule } from '@wawjs/ngx-prime/divider';
 import { FieldsetModule } from '@wawjs/ngx-prime/fieldset';
 import { IconFieldModule } from '@wawjs/ngx-prime/iconfield';
@@ -24,7 +24,9 @@ import { ToolbarModule } from '@wawjs/ngx-prime/toolbar';
         CommonModule,
         FormsModule,
         ToolbarModule,
-        ButtonModule,
+        ButtonDirective,
+        ButtonLabel,
+        ButtonIcon,
         RippleModule,
         SplitButtonModule,
         AccordionModule,
@@ -45,9 +47,9 @@ import { ToolbarModule } from '@wawjs/ngx-prime/toolbar';
                 <div class="font-semibold text-xl mb-4">Toolbar</div>
                 <p-toolbar>
                     <ng-template #start>
-                        <p-button icon="pi pi-plus" class="mr-2" severity="secondary" text />
-                        <p-button icon="pi pi-print" class="mr-2" severity="secondary" text />
-                        <p-button icon="pi pi-upload" severity="secondary" text />
+                        <button pButton class="mr-2" severity="secondary" text><i class="pi pi-plus" pButtonIcon></i></button>
+                        <button pButton class="mr-2" severity="secondary" text><i class="pi pi-print" pButtonIcon></i></button>
+                        <button pButton severity="secondary" text><i class="pi pi-upload" pButtonIcon></i></button>
                     </ng-template>
 
                     <ng-template #center>
@@ -173,7 +175,7 @@ import { ToolbarModule } from '@wawjs/ngx-prime/toolbar';
                             <input pInputText id="password" type="password" />
                         </div>
                         <div class="flex">
-                            <p-button label="Login" icon="pi pi-user" class="w-full max-w-[17.35rem] mx-auto"></p-button>
+                            <button pButton class="w-full max-w-[17.35rem] mx-auto"><i class="pi pi-user" pButtonIcon></i><span pButtonLabel>Login</span></button>
                         </div>
                     </div>
                     <div class="w-full md:w-2/12">
@@ -181,7 +183,7 @@ import { ToolbarModule } from '@wawjs/ngx-prime/toolbar';
                         <p-divider layout="horizontal" class="flex! md:hidden!" align="center"><b>OR</b></p-divider>
                     </div>
                     <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-                        <p-button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full" styleClass="w-full max-w-[17.35rem] mx-auto"></p-button>
+                        <button pButton severity="success" class="w-full" styleClass="w-full max-w-[17.35rem] mx-auto"><i class="pi pi-user-plus" pButtonIcon></i><span pButtonLabel>Sign Up</span></button>
                     </div>
                 </div>
             </div>

@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MessageService, ToastMessageOptions } from '@wawjs/ngx-prime/api';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel } from '@wawjs/ngx-prime/button';
 import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
 import { MessageModule } from '@wawjs/ngx-prime/message';
 import { ToastModule } from '@wawjs/ngx-prime/toast';
@@ -10,17 +10,17 @@ import { ToastModule } from '@wawjs/ngx-prime/toast';
 @Component({
     selector: 'app-messages-demo',
     standalone: true,
-    imports: [CommonModule, ToastModule, ButtonModule, InputTextModule, MessageModule, FormsModule],
+    imports: [CommonModule, ToastModule, ButtonDirective, ButtonLabel, InputTextModule, MessageModule, FormsModule],
     template: `
         <div class="flex flex-col md:flex-row gap-8">
             <div class="md:w-1/2">
                 <div class="card">
                     <div class="font-semibold text-xl mb-4">Toast</div>
                     <div class="flex flex-wrap gap-2">
-                        <p-button (click)="showSuccessViaToast()" label="Success" severity="success" />
-                        <p-button (click)="showInfoViaToast()" label="Info" severity="info" />
-                        <p-button (click)="showWarnViaToast()" label="Warn" severity="warn" />
-                        <p-button (click)="showErrorViaToast()" label="Error" severity="danger" />
+                        <button pButton (click)="showSuccessViaToast()" severity="success"><span pButtonLabel>Success</span></button>
+                        <button pButton (click)="showInfoViaToast()" severity="info"><span pButtonLabel>Info</span></button>
+                        <button pButton (click)="showWarnViaToast()" severity="warn"><span pButtonLabel>Warn</span></button>
+                        <button pButton (click)="showErrorViaToast()" severity="danger"><span pButtonLabel>Error</span></button>
                         <p-toast />
                     </div>
 

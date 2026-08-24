@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ConfirmationService, MessageService } from '@wawjs/ngx-prime/api';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonLabel, ButtonIcon } from '@wawjs/ngx-prime/button';
 import { DialogModule } from '@wawjs/ngx-prime/dialog';
 import { ToastModule } from '@wawjs/ngx-prime/toast';
 import { DrawerModule } from '@wawjs/ngx-prime/drawer';
@@ -9,13 +9,13 @@ import { ConfirmPopupModule } from '@wawjs/ngx-prime/confirmpopup';
 import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
 import { FormsModule } from '@angular/forms';
 import { TooltipModule } from '@wawjs/ngx-prime/tooltip';
-import { TableModule } from '@wawjs/ngx-prime/table';
+import { SelectableRow, SortableColumn, SortIcon, Table } from '@wawjs/ngx-prime/table';
 import { Product, ProductService } from '@/app/pages/service/product.service';
 
 @Component({
     selector: 'app-overlay-demo',
     standalone: true,
-    imports: [ToastModule, DialogModule, ButtonModule, DrawerModule, PopoverModule, ConfirmPopupModule, InputTextModule, FormsModule, TooltipModule, TableModule, ToastModule],
+    imports: [ToastModule, DialogModule, ButtonDirective, ButtonLabel, ButtonIcon, DrawerModule, PopoverModule, ConfirmPopupModule, InputTextModule, FormsModule, TooltipModule, Table, SortableColumn, SortIcon, SelectableRow, ToastModule],
     template: `<div class="flex flex-col md:flex-row gap-8">
         <div class="md:w-1/2">
             <div class="card">
@@ -26,16 +26,16 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
                         consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                     </p>
                     <ng-template #footer>
-                        <p-button label="Save" (click)="close()" />
+                        <button pButton (click)="close()"><span pButtonLabel>Save</span></button>
                     </ng-template>
                 </p-dialog>
-                <p-button label="Show" [style]="{ width: 'auto' }" (click)="open()" />
+                <button pButton [style]="{ width: 'auto' }" (click)="open()"><span pButtonLabel>Show</span></button>
             </div>
 
             <div class="card">
                 <div class="font-semibold text-xl mb-4">Popover</div>
                 <div class="flex flex-wrap gap-2">
-                    <p-button type="button" label="Show" (click)="toggleDataTable(op2, $event)" />
+                    <button pButton type="button" (click)="toggleDataTable(op2, $event)"><span pButtonLabel>Show</span></button>
                     <p-popover #op2 id="overlay_panel" [style]="{ width: '450px' }">
                         <p-table [value]="products" selectionMode="single" [(selection)]="selectedProduct" dataKey="id" [rows]="5" [paginator]="true" (onRowSelect)="onProductSelect(op2, $event)">
                             <ng-template #header>
@@ -70,7 +70,7 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
                 <div class="font-semibold text-xl mb-4">Tooltip</div>
                 <div class="inline-flex gap-4">
                     <input pInputText type="text" placeholder="Username" pTooltip="Your username" />
-                    <p-button type="button" label="Save" pTooltip="Click to proceed" />
+                    <button pButton type="button" pTooltip="Click to proceed"><span pButtonLabel>Save</span></button>
                 </div>
             </div>
         </div>
@@ -112,30 +112,30 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
                     </p>
                 </p-drawer>
 
-                <p-button icon="pi pi-arrow-right" (click)="visibleLeft = true" [style]="{ marginRight: '0.25em' }" />
-                <p-button icon="pi pi-arrow-left" (click)="visibleRight = true" [style]="{ marginRight: '0.25em' }" />
-                <p-button icon="pi pi-arrow-down" (click)="visibleTop = true" [style]="{ marginRight: '0.25em' }" />
-                <p-button icon="pi pi-arrow-up" (click)="visibleBottom = true" [style]="{ marginRight: '0.25em' }" />
-                <p-button icon="pi pi-external-link" (click)="visibleFull = true" />
+                <button pButton (click)="visibleLeft = true" [style]="{ marginRight: '0.25em' }"><i class="pi pi-arrow-right" pButtonIcon></i></button>
+                <button pButton (click)="visibleRight = true" [style]="{ marginRight: '0.25em' }"><i class="pi pi-arrow-left" pButtonIcon></i></button>
+                <button pButton (click)="visibleTop = true" [style]="{ marginRight: '0.25em' }"><i class="pi pi-arrow-down" pButtonIcon></i></button>
+                <button pButton (click)="visibleBottom = true" [style]="{ marginRight: '0.25em' }"><i class="pi pi-arrow-up" pButtonIcon></i></button>
+                <button pButton (click)="visibleFull = true"><i class="pi pi-external-link" pButtonIcon></i></button>
             </div>
 
             <div class="card">
                 <div class="font-semibold text-xl mb-4">ConfirmPopup</div>
                 <p-confirmpopup key="confirm2"></p-confirmpopup>
-                <p-button #popup (click)="confirm($event)" icon="pi pi-check" label="Confirm" class="mr-2"></p-button>
+                <button #popup pButton (click)="confirm($event)" class="mr-2"><i class="pi pi-check" pButtonIcon></i><span pButtonLabel>Confirm</span></button>
             </div>
 
             <div class="card">
                 <div class="font-semibold text-xl mb-4">ConfirmDialog</div>
-                <p-button label="Delete" icon="pi pi-trash" severity="danger" [style]="{ width: 'auto' }" (click)="openConfirmation()" />
+                <button pButton severity="danger" [style]="{ width: 'auto' }" (click)="openConfirmation()"><i class="pi pi-trash" pButtonIcon></i><span pButtonLabel>Delete</span></button>
                 <p-dialog header="Confirmation" [(visible)]="displayConfirmation" [style]="{ width: '350px' }" [modal]="true">
                     <div class="flex items-center justify-center">
                         <i class="pi pi-exclamation-triangle mr-6" style="font-size: 2rem"> </i>
                         <span>Are you sure you want to proceed?</span>
                     </div>
                     <ng-template #footer>
-                        <p-button label="No" icon="pi pi-times" (click)="closeConfirmation()" text severity="secondary" />
-                        <p-button label="Yes" icon="pi pi-check" (click)="closeConfirmation()" severity="danger" outlined autofocus />
+                        <button pButton (click)="closeConfirmation()" text severity="secondary"><i class="pi pi-times" pButtonIcon></i><span pButtonLabel>No</span></button>
+                        <button pButton (click)="closeConfirmation()" severity="danger" outlined autofocus><i class="pi pi-check" pButtonIcon></i><span pButtonLabel>Yes</span></button>
                     </ng-template>
                 </p-dialog>
             </div>

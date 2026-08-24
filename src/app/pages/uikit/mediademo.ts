@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
-import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { ButtonDirective, ButtonIcon } from '@wawjs/ngx-prime/button';
 import { CarouselModule } from '@wawjs/ngx-prime/carousel';
 import { GalleriaModule } from '@wawjs/ngx-prime/galleria';
 import { ImageModule } from '@wawjs/ngx-prime/image';
@@ -11,7 +11,7 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
 @Component({
     selector: 'app-media-demo',
     standalone: true,
-    imports: [CommonModule, CarouselModule, ButtonModule, GalleriaModule, ImageModule, TagModule],
+    imports: [CommonModule, CarouselModule, ButtonDirective, ButtonIcon, GalleriaModule, ImageModule, TagModule],
     template: `<div class="card">
             <div class="font-semibold text-xl mb-4">Carousel</div>
             <p-carousel [value]="products()" [numVisible]="3" [numScroll]="3" [circular]="false" [responsiveOptions]="carouselResponsiveOptions">
@@ -29,8 +29,8 @@ import { Product, ProductService } from '@/app/pages/service/product.service';
                         <div class="flex justify-between items-center">
                             <div class="mt-0 font-semibold text-xl">{{ '$' + product.price }}</div>
                             <span>
-                                <p-button icon="pi pi-heart" severity="secondary" [outlined]="true" />
-                                <p-button icon="pi pi-shopping-cart" styleClass="ml-2" />
+                                <button pButton severity="secondary" [outlined]="true"><i class="pi pi-heart" pButtonIcon></i></button>
+                                <button pButton styleClass="ml-2"><i class="pi pi-shopping-cart" pButtonIcon></i></button>
                             </span>
                         </div>
                     </div>
