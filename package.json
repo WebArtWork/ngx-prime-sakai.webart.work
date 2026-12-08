@@ -33,7 +33,7 @@
     "@wawjs/css-prime-styles": "^1.1.0",
     "@wawjs/css-prime-themes": "^1.1.0",
     "@wawjs/css-prime-utils": "^1.1.0",
-    "@wawjs/ngx-prime": "22.0.4",
+    "@wawjs/ngx-prime": "^22.0.7",
     "chart.js": "4.6.2",
     "primeclt": "^0.1.5",
     "primeicons": "^7.0.0",

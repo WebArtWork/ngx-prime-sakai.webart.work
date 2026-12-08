@@ -72,11 +72,11 @@ import { InputIcon, InputIconModule } from '@wawjs/ngx-prime/inputicon';
             <div class="md:w-1/2">
                 <div class="card">
                     <div class="font-semibold text-xl mb-4">TabMenu</div>
-                    <p-tabs [value]="0">
+                    <p-tabs value="0">
                         <p-tablist>
-                            <p-tab [value]="0">Header I</p-tab>
-                            <p-tab [value]="1">Header II</p-tab>
-                            <p-tab [value]="2">Header III</p-tab>
+                            <p-tab value="0">Header I</p-tab>
+                            <p-tab value="1">Header II</p-tab>
+                            <p-tab value="2">Header III</p-tab>
                         </p-tablist>
                     </p-tabs>
                 </div>

@@ -4,4 +4,4 @@ allowBuilds:
   lmdb: set this to true or false
   msgpackr-extract: set this to true or false
 minimumReleaseAgeExclude:
-  - '@wawjs/ngx-prime@22.0.4'
+  - '@wawjs/ngx-prime@22.0.7'
